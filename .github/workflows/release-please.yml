@@ -5,7 +5,12 @@ on:
     branches:
       - main
   # Allow manual triggering, e.g. after a stale release PR is closed.
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      republish:
+        description: Publish the version in package.json, whose release exists but never reached npm
+        type: boolean
+        default: false
 
 # Prevent concurrent runs from racing on the release-please branch.
 concurrency:
@@ -35,10 +40,56 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
 
+  # Recovery for a release whose publish failed (0.15.0: Sigstore answered 409
+  # to npm's provenance entry). release-please reports release_created once, so
+  # no later run retries it, and GitHub only re-runs jobs for 30 days. It lives
+  # in this file because npm's trusted publisher is bound to the filename.
+  #
+  # The publish job packs the checked-out main, not the tag, so this refuses
+  # when main's packaged sources have moved on since the release.
+  republish-check:
+    name: Republish check
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.republish }}
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the release exists, is unpublished and matches main
+        shell: bash
+        run: |
+          name=$(jq -r .name package.json)
+          version=$(jq -r .version package.json)
+          tag="comfy-modal-kit-v$version"
+          if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::No tag $tag: $version has not been released."
+            exit 1
+          fi
+          if ! git diff --quiet "$tag" HEAD -- src README.md LICENSE tsconfig.json; then
+            echo "::error::Packaged sources changed since $tag. Cut a new release instead."
+            exit 1
+          fi
+          # The packument lists every version, so a registry error fails the
+          # step instead of reading as "not published".
+          published=$(curl -fsS --retry 3 "https://registry.npmjs.org/${name/\//%2F}" | jq --arg v "$version" '.versions | has($v)')
+          if [ "$published" != "false" ]; then
+            echo "::error::$name@$version is already on npm."
+            exit 1
+          fi
+          echo "$name@$version: released as $tag, not on npm, sources unchanged." | tee -a "$GITHUB_STEP_SUMMARY"
+
   publish:
     name: Publish to npm
-    needs: release-please
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    needs: [release-please, republish-check]
+    # !cancelled(): republish-check is skipped on every ordinary push.
+    if: >-
+      ${{ !cancelled()
+      && (needs.release-please.outputs.release_created == 'true'
+      || needs.republish-check.result == 'success') }}
     permissions:
       contents: read
       id-token: write # OIDC for npm trusted publishing

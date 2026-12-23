@@ -69,7 +69,9 @@ jobs:
             echo "::error::No tag $tag: $version has not been released."
             exit 1
           fi
-          if ! git diff --quiet "$tag" HEAD -- src README.md LICENSE tsconfig.json; then
+          # bun.lock is left out: it pins only dev tools, none of it ships, and
+          # lockfile maintenance after a release would block every retry.
+          if ! git diff --quiet "$tag" HEAD -- src package.json README.md LICENSE tsconfig.json; then
             echo "::error::Packaged sources changed since $tag. Cut a new release instead."
             exit 1
           fi

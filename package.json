@@ -28,12 +28,14 @@
     "build": "bun build ./src/index.ts --target browser --format esm --outdir dist && tsc --emitDeclarationOnly --declaration --outDir dist",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "lint": "biome check",
     "knip": "knip"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.15",
+    "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^29.1.1",
     "knip": "^5.0.0",
     "typescript": "^5.7.0",

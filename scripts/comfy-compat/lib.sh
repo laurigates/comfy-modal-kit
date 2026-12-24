@@ -87,7 +87,7 @@ pack_traceback() {
   printf '%s\n' "$frames" | head -n 20 >&2
   first=$(head -n 1 <<<"$frames")
   # The exception line that closes that traceback, for the issue text.
-  exc=$(tail -n +"${first%%:*}" "$log_file" | grep -m 1 -E '^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception|Exit|Interrupt)\b' || true)
+  exc=$(grep -m 1 -E '^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception|Exit|Interrupt)\b' < <(tail -n +"${first%%:*}" "$log_file") || true)
   printf '%s\n' "${exc:-${first#*:}}"
 }
 

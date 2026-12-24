@@ -210,7 +210,7 @@ scripts/comfy-compat/*.sh`. The auto-fix publish job trusts only
 `guard-patch.sh` (NUL-delimited staged paths; never grep git's default,
 C-quoted path output) plus an App token without `workflows`. `scripts/` is
 outside `package.json` `files`, so
-none of it reaches npm. Adoption and inputs: README, "ComfyUI compatibility
+none of it reaches npm. Adoption and inputs: docs/comfy-compat.md, "ComfyUI compatibility
 check".
 
 ## Diagrams

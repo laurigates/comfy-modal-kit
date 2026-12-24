@@ -161,7 +161,9 @@ compatibility surface: extend it additively, never re-shape.** See
 - **Release-please owns versioning.** Never hand-edit `CHANGELOG.md`,
   `package.json` `version`, or `.release-please-manifest.json`. `feat:` cuts a
   minor, `fix:` a patch. The publish is OIDC trusted-publishing on release-PR
-  merge.
+  merge. A release that never reached npm is retried with
+  `gh workflow run release-please.yml -f republish=true`; it refuses when the
+  version is already published or a packaged file has changed since the tag.
 
 ## Dev workflow
 

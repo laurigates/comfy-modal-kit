@@ -647,9 +647,9 @@ jobs:
         if: inputs.app-id != ''
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          # app-id (not client-id): the fleet passes the numeric App id, as
-          # vendored-sync.yml does with this same pin.
-          app-id: ${{ inputs.app-id }}
+          # The workflow input keeps the name app-id for its callers. The action
+          # accepts either the numeric App id or the client ID here.
+          client-id: ${{ inputs.app-id }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write

@@ -28,7 +28,7 @@ lint:
 
 # Fix lint findings and format
 format:
-    bunx biome check --write
+    bunx --no-install biome check --write
 
 # Find unused exports and dependencies
 knip:

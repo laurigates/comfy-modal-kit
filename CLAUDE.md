@@ -176,8 +176,8 @@ bunx biome check .  # lint + format
 bun run knip        # dead-code / unused-dependency check
 ```
 
-Run the full gate before a PR: `bun run typecheck && bun run build &&
-bun run test && bunx biome check . && bun run knip`. CI mirrors it.
+Run the full gate before a PR: `just check`. CI runs the same steps, including
+the coverage thresholds (`bun run test:coverage`).
 
 `vitest.config.js` loads `tests/setup-jsdom.ts` for every file. It only fires in
 the jsdom ones, and only on Node 22+: Node defines its own global `localStorage`

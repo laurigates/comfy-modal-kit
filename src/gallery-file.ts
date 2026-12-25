@@ -230,14 +230,7 @@ export function joinAbs(dir: string, name: string): string {
 
 /** A summary key both packs' `/metadata` endpoints may return. */
 export type MetaField =
-  | "positive"
-  | "negative"
-  | "model"
-  | "seed"
-  | "steps"
-  | "cfg"
-  | "sampler"
-  | "scheduler";
+  "positive" | "negative" | "model" | "seed" | "steps" | "cfg" | "sampler" | "scheduler";
 
 /** One rendered metadata row: a recognised field with a non-empty value. */
 export interface MetaRow {

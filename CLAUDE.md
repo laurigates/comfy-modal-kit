@@ -176,8 +176,8 @@ bunx biome check .  # lint + format
 bun run knip        # dead-code / unused-dependency check
 ```
 
-Run the full gate before a PR: `bun run typecheck && bun run build &&
-bun run test && bunx biome check . && bun run knip`. CI mirrors it.
+Run the full gate before a PR: `just check`. CI runs the same steps, including
+the coverage thresholds (`bun run test:coverage`).
 
 `vitest.config.js` loads `tests/setup-jsdom.ts` for every file. It only fires in
 the jsdom ones, and only on Node 22+: Node defines its own global `localStorage`
@@ -210,7 +210,7 @@ scripts/comfy-compat/*.sh`. The auto-fix publish job trusts only
 `guard-patch.sh` (NUL-delimited staged paths; never grep git's default,
 C-quoted path output) plus an App token without `workflows`. `scripts/` is
 outside `package.json` `files`, so
-none of it reaches npm. Adoption and inputs: README, "ComfyUI compatibility
+none of it reaches npm. Adoption and inputs: docs/comfy-compat.md, "ComfyUI compatibility
 check".
 
 ## Diagrams

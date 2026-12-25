@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "biomejs.biome",
+    "github.vscode-github-actions",
+    "timonwong.shellcheck",
+    "nefrob.vscode-just-syntax"
+  ]
+}

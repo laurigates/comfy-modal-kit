@@ -8,5 +8,10 @@ export default defineConfig({
     // with an accessor that is undefined without --localstorage-file. See the
     // file's header for the full mechanism.
     setupFiles: ["tests/setup-jsdom.ts"],
+    coverage: {
+      include: ["src/**/*.ts"],
+      // Below today's level, so a change that loses coverage fails CI.
+      thresholds: { statements: 90, branches: 85, functions: 85, lines: 90 },
+    },
   },
 });

@@ -328,6 +328,10 @@ jobs:
       contents: read
       issues: write
       pull-requests: read
+    env:
+      # The workspace root is not a git checkout here (only KIT_DIR is), so
+      # `gh issue` and `gh pr` cannot infer the repository from a remote.
+      GH_REPO: ${{ github.repository }}
     outputs:
       state: ${{ steps.issue.outputs.state }}
       issue_number: ${{ steps.issue.outputs.issue_number }}

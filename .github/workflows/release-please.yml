@@ -25,6 +25,7 @@ jobs:
   release-please:
     # Pure GitHub-API job (no build) — 1-CPU slim runner is 3x cheaper.
     runs-on: ubuntu-slim
+    timeout-minutes: 10
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
@@ -51,6 +52,7 @@ jobs:
     name: Republish check
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.republish }}
     runs-on: ubuntu-slim
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
